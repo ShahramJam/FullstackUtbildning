@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>SignalR Test</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+</head>
+<body>
+    <h2>Öppna webbläsarens konsol (F12) för att se meddelanden</h2>
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/chat")
+            .build();
+
+        connection.on("ReceiveMessage", (user, message) => {
+            console.log(`${user}: ${message}`);
+        });
+
+        connection.start().then(() => {
+            connection.send("SendMessage", "Michael", "Hej alla!");
+        });
+    </script>
+</body>
+</html>
